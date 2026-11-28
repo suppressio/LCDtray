@@ -22,8 +22,8 @@ astrazione/mock, tutto ciò che la GUI mostra è letto dal sistema live.
 Dettagli per chi sviluppa (anche per gli umani): `docs/DEVELOPMENT.md`.
 
 `mvn package` produce due jar in `target/`:
-- `swt-lcdproc-client-<versione>.jar` — solo le classi del progetto.
-- `swt-lcdproc-client-<versione>-shaded.jar` — jar autonomo (tutte le
+- `lcdtray-<versione>.jar` — solo le classi del progetto.
+- `lcdtray-<versione>-shaded.jar` — jar autonomo (tutte le
   dipendenze incluse: lcdjava, slf4j, SWT nativo), lanciabile con `java -jar`.
 
 `org.lcdproc.lcdjava:lcdjava:0.6.0-SNAPSHOT` non è pubblicato su nessun repo
@@ -47,9 +47,9 @@ si scrive il test prima o insieme all'implementazione. Esempio:
 `LcdProcConfigFile.parseScreenStates`/`applyScreenStates` e
 `AutostartManager.buildDesktopEntry` sono metodi **package-private** pensati
 apposta per essere testati direttamente, separati dall'I/O reale
-(file/processi). I test vivono in `src/test/java/net/suppressio/desklcd/`
+(file/processi). I test vivono in `src/test/java/net/suppressio/lcdtray/`
 (stesso package del main, per accedere ai membri package-private) — non nel
-vecchio `net.suppressio.test.desklcd` usato dallo smoke test storico.
+vecchio `net.suppressio.test.lcdtray` usato dallo smoke test storico.
 
 Per le parti che parlano col sistema reale (systemctl, pkexec, processi,
 SWT/display) **non si scrivono mock** — costerebbe più dell'app stessa.
@@ -57,14 +57,14 @@ Si verifica con uno smoke test manuale:
 
 ```
 mvn package
-java -jar target/swt-lcdproc-client-<versione>-shaded.jar &
+java -jar target/lcdtray-<versione>-shaded.jar &
 DISPLAY=:0 import -window root /tmp/screenshot.png   # imagemagick
 ```
 
 Non ci sono `xdotool`/`wmctrl` disponibili in questo ambiente per automatizzare
 i click. Per verificare una tab diversa da quella di default, scrivere un
 piccolo harness Java temporaneo (in `/tmp` o nello scratchpad, mai nel
-repo) che apre `DeskLCD` e seleziona la tab via codice
+repo) che apre `LCDtray` e seleziona la tab via codice
 (`TabFolder.setSelection(n)`), poi screenshottare quello — non tentare di
 simulare i click da bash.
 

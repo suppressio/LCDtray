@@ -1,4 +1,4 @@
-package net.suppressio.desklcd;
+package net.suppressio.lcdtray;
 
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.layout.GridData;
@@ -14,7 +14,7 @@ import java.io.IOException;
 /**
  * Edits the [lcdproc] section of /etc/lcdproc.conf: which LCDd server/port
  * the lcdproc client connects to, and its runtime options. Separate from
- * "which screens to show" (see DeskLCD's Schermate LCD tab).
+ * "which screens to show" (see LCDtray's Schermate LCD tab).
  */
 public class LCDprocConfig extends Composite {
 

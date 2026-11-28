@@ -1,4 +1,4 @@
-package net.suppressio.desklcd;
+package net.suppressio.lcdtray;
 
 import org.lcdproc.lcdjava.LCD;
 import org.lcdproc.lcdjava.LCDException;

@@ -46,12 +46,12 @@ jobs:
       - name: Rename standalone jar
         run: |
           mkdir -p dist
-          cp target/swt-lcdproc-client-*-shaded.jar "dist/lcdtray-${{ steps.version.outputs.version }}.jar"
+          cp target/lcdtray-*-shaded.jar "dist/lcdtray-${{ steps.version.outputs.version }}.jar"
 
       - name: Prepare jpackage input
         run: |
           mkdir -p jpackage-input
-          cp target/swt-lcdproc-client-*-shaded.jar jpackage-input/app.jar
+          cp target/lcdtray-*-shaded.jar jpackage-input/app.jar
 
       - name: Build .deb with jpackage
         run: |
@@ -59,7 +59,7 @@ jobs:
             --type deb \
             --input jpackage-input \
             --main-jar app.jar \
-            --main-class net.suppressio.desklcd.DeskLCD_Main \
+            --main-class net.suppressio.lcdtray.LCDtray_Main \
             --name LCDtray \
             --linux-package-name lcdtray \
             --app-version "${{ steps.version.outputs.version }}" \
