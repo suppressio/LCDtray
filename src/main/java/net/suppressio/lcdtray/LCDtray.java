@@ -1,4 +1,4 @@
-package net.suppressio.desklcd;
+package net.suppressio.lcdtray;
 
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.layout.FillLayout;
@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class DeskLCD extends Composite {
+public class LCDtray extends Composite {
 
     /** Message keys for each screen's tooltip, in the same order as LcdProcConfigFile.SCREENS. */
     private static final String[] SCREEN_TOOLTIP_KEYS = {
@@ -47,7 +47,7 @@ public class DeskLCD extends Composite {
      * @param parent
      * @param style
      */
-    public DeskLCD(Composite parent, int style) {
+    public LCDtray(Composite parent, int style) {
         super(parent, style);
         setLayout(new GridLayout(1, false));
 
@@ -61,15 +61,15 @@ public class DeskLCD extends Composite {
         customTabContent.setEnabled(false); // nothing built there yet; off by default
 
         TabItem statusTab = new TabItem(tabFolder, SWT.NONE);
-        statusTab.setText(Messages.get("deskLcd.tab.status"));
+        statusTab.setText(Messages.get("lcdTray.tab.status"));
         statusTab.setControl(new StatusPanel(tabFolder, SWT.NONE, clientProcess, screensTabContent, customTabContent));
 
         TabItem screensTab = new TabItem(tabFolder, SWT.NONE);
-        screensTab.setText(Messages.get("deskLcd.tab.screens"));
+        screensTab.setText(Messages.get("lcdTray.tab.screens"));
         screensTab.setControl(screensTabContent);
 
         TabItem customTab = new TabItem(tabFolder, SWT.NONE);
-        customTab.setText(Messages.get("deskLcd.tab.custom"));
+        customTab.setText(Messages.get("lcdTray.tab.custom"));
         customTab.setControl(customTabContent);
     }
 

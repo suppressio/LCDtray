@@ -1,4 +1,4 @@
-package net.suppressio.desklcd;
+package net.suppressio.lcdtray;
 
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.MessageBox;

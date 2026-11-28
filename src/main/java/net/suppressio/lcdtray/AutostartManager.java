@@ -1,4 +1,4 @@
-package net.suppressio.desklcd;
+package net.suppressio.lcdtray;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

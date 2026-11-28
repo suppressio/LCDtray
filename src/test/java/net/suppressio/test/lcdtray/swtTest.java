@@ -1,4 +1,4 @@
-package net.suppressio.test.desklcd;
+package net.suppressio.test.lcdtray;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;

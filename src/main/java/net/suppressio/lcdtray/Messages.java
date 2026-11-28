@@ -1,4 +1,4 @@
-package net.suppressio.desklcd;
+package net.suppressio.lcdtray;
 
 import java.text.MessageFormat;
 import java.util.Locale;
@@ -12,7 +12,7 @@ import java.util.ResourceBundle;
 public final class Messages {
 
     private static final ResourceBundle BUNDLE =
-            ResourceBundle.getBundle("net.suppressio.desklcd.messages", Locale.getDefault());
+            ResourceBundle.getBundle("net.suppressio.lcdtray.messages", Locale.getDefault());
 
     private Messages() {
     }

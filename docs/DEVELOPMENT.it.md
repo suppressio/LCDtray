@@ -14,10 +14,10 @@ mvn package
 
 Produce due jar in `target/`:
 
-- `swt-lcdproc-client-<versione>.jar`: solo le classi del progetto.
-- `swt-lcdproc-client-<versione>-shaded.jar`: jar autonomo ed eseguibile con tutte le dipendenze incluse (lcdjava, slf4j, SWT). La pipeline CI lo pubblica come `lcdtray-<versione>.jar`.
+- `lcdtray-<versione>.jar`: solo le classi del progetto.
+- `lcdtray-<versione>-shaded.jar`: jar autonomo ed eseguibile con tutte le dipendenze incluse (lcdjava, slf4j, SWT). La pipeline CI lo pubblica come `lcdtray-<versione>.jar`.
 
-Si avvia con `java -jar target/swt-lcdproc-client-<versione>-shaded.jar`. In sviluppo funziona anche `mvn exec:java` (esegue `DeskLCD_Main` sul classpath del progetto).
+Si avvia con `java -jar target/lcdtray-<versione>-shaded.jar`. In sviluppo funziona anche `mvn exec:java` (esegue `LCDtray_Main` sul classpath del progetto).
 
 La dipendenza `org.lcdproc.lcdjava:lcdjava:0.6.0-SNAPSHOT` non è pubblicata su nessun repository Maven pubblico. Il suo jar è incluso in `local-repo/` (dichiarato come repository in `pom.xml`), così la build funziona da sola, senza dover prima scaricare e installare il progetto `lcdjava`.
 
