@@ -54,7 +54,7 @@ public class TrayIconManager {
         });
     }
 
-    private static void restore(Shell shell) {
+    static void restore(Shell shell) {
         shell.setVisible(true);
         shell.setMinimized(false);
         shell.setActive();
