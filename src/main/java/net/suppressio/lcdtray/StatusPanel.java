@@ -176,7 +176,7 @@ public class StatusPanel extends Composite {
     }
 
     private void runElevated(ElevatedAction action, String errorMessageKey) {
-        setLcddButtonsEnabled(false);
+        disableLcddButtons();
         try {
             action.run();
         } catch (Exception ex) {
@@ -186,13 +186,14 @@ public class StatusPanel extends Composite {
         }
     }
 
-    private void setLcddButtonsEnabled(boolean enabled) {
+    /** While a pkexec action runs; refresh() re-enables them from the real state. */
+    private void disableLcddButtons() {
         if (isDisposed()) {
             return;
         }
-        btnLcddStart.setEnabled(enabled);
-        btnLcddStop.setEnabled(enabled);
-        btnLcddRestart.setEnabled(enabled);
+        btnLcddStart.setEnabled(false);
+        btnLcddStop.setEnabled(false);
+        btnLcddRestart.setEnabled(false);
     }
 
     private void showError(String message, Exception ex) {
