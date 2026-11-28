@@ -29,6 +29,10 @@ mvn test
 
 La logica di parsing e formattazione (quali schermate sono attive in `/etc/lcdproc.conf`, il contenuto del file `.desktop` di avvio automatico) ha test unitari veri. Tutto ciò che parla con il sistema reale (il servizio systemd, il processo `lcdproc`, le richieste `pkexec`, l'interfaccia SWT) non ha test unitari: non ha senso simulare un display e un LCDd in esecuzione con più impalcatura dell'app stessa. Si verifica a mano, avviando l'app e guardandola.
 
+## Moduli
+
+Le schermate oltre a quelle di `lcdproc` sono moduli separati, ciascuno un client LCDproc avviato come servizio utente a sé. Come se ne scrive uno: [MODULES.it.md](MODULES.it.md).
+
 ## Release
 
 `.github/workflows/release.yml` compila l'app su GitHub Actions e pubblica il `.deb` (generato con `jpackage`, runtime Java incluso) e il jar autonomo. Parte quando viene pushato un tag `vX.Y.Z`; si può anche avviare a mano dalla scheda Actions (`workflow_dispatch`) per compilare e controllare i file senza fare una release.

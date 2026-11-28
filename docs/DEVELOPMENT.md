@@ -29,6 +29,10 @@ mvn test
 
 The parsing and formatting logic (which screens are active in `/etc/lcdproc.conf`, the content of the autostart `.desktop` file) has real unit tests. Everything that talks to the live system (the systemd service, the `lcdproc` process, `pkexec` prompts, the SWT interface) is not unit tested: there is no meaningful way to mock a display and a running LCDd without more machinery than the app itself. It is checked by hand, by running the app and looking at it.
 
+## Modules
+
+Screens beyond those of `lcdproc` are separate modules, each an LCDproc client run as its own user service. How to write one: [MODULES.md](MODULES.md).
+
 ## Releases
 
 `.github/workflows/release.yml` builds the app on GitHub Actions and publishes the `.deb` (built with `jpackage`, Java runtime included) and the standalone jar. It runs when a tag `vX.Y.Z` is pushed; it can also be started by hand from the Actions tab (`workflow_dispatch`) to build and check the files without making a release.
