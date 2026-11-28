@@ -36,6 +36,24 @@ class SingleInstanceTest {
     }
 
     @Test
+    void everyShowRequestArrivesEvenWhenTheShowFileAlreadyExists() throws Exception {
+        // The show file is never deleted (delete+create raced between two launches
+        // and the loser started a second instance): each request rewrites it.
+        SingleInstance first = SingleInstance.tryAcquire(dir);
+        java.util.concurrent.Semaphore shown = new java.util.concurrent.Semaphore(0);
+        try {
+            first.onShowRequest(shown::release);
+            SingleInstance.requestShow(dir);
+            assertTrue(shown.tryAcquire(10, TimeUnit.SECONDS));
+            shown.drainPermits();
+            SingleInstance.requestShow(dir);
+            assertTrue(shown.tryAcquire(10, TimeUnit.SECONDS));
+        } finally {
+            first.close();
+        }
+    }
+
+    @Test
     void showRequestFromASecondLaunchReachesTheFirst() throws Exception {
         SingleInstance first = SingleInstance.tryAcquire(dir);
         CountDownLatch shown = new CountDownLatch(1);

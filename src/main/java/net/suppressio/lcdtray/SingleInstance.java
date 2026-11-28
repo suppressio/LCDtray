@@ -58,6 +58,9 @@ final class SingleInstance implements AutoCloseable {
             lock = channel.tryLock();
         } catch (OverlappingFileLockException e) {
             lock = null; // held by this same JVM
+        } catch (IOException e) {
+            channel.close();
+            throw e;
         }
         if (lock == null) {
             channel.close();
@@ -66,11 +69,14 @@ final class SingleInstance implements AutoCloseable {
         return new SingleInstance(dir, channel, lock);
     }
 
-    /** Asks the running instance to show its window. */
+    /**
+     * Asks the running instance to show its window. Rewrites the file instead
+     * of deleting and recreating it, so two launches at once cannot fail.
+     */
     static void requestShow(Path dir) throws IOException {
-        Path show = dir.resolve(SHOW);
-        Files.deleteIfExists(show);
-        Files.createFile(show);
+        Files.write(dir.resolve(SHOW),
+                Long.toString(System.nanoTime()).getBytes(java.nio.charset.StandardCharsets.US_ASCII),
+                StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
     }
 
     /** Runs the callback (on a background thread) for each show request. */
