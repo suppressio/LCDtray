@@ -9,19 +9,32 @@ import java.nio.file.Path;
 
 public class LCDtray_Main {
 
+	/**
+	 * Held for the whole run: if nothing referenced it, the GC could close its
+	 * FileChannel and release the lock, letting a second instance start.
+	 */
+	private static SingleInstance instance;
+
 	public static void main(String Args[]) {
 
 		// One instance per user: a second launch shows the first window and exits.
 		Path instanceDir = SingleInstance.defaultDir();
-		SingleInstance instance = null;
+		boolean heldByAnother = false;
 		try {
 			instance = SingleInstance.tryAcquire(instanceDir);
-			if (instance == null) {
-				SingleInstance.requestShow(instanceDir);
-				return;
-			}
+			heldByAnother = instance == null;
 		} catch (IOException e) {
 			// Cannot check: start anyway rather than not at all.
+		}
+		if (heldByAnother) {
+			// Another instance holds the lock: ask it to show itself and exit,
+			// even if the request fails (never start a duplicate).
+			try {
+				SingleInstance.requestShow(instanceDir);
+			} catch (IOException e) {
+				// nothing else to do
+			}
+			return;
 		}
 
 		Display display = new Display();
