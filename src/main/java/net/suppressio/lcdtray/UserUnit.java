@@ -91,13 +91,34 @@ final class UserUnit {
     }
 
     static String runCapture(String... cmd) {
+        return runCapture(10_000, cmd);
+    }
+
+    /**
+     * The command's output, or "" when it fails or does not end within the
+     * timeout. Output goes to a temp file, not a pipe, so a command that hangs
+     * cannot block the read past the timeout.
+     */
+    static String runCapture(long timeoutMillis, String... cmd) {
+        Path out = null;
         try {
-            Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
-            String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-            p.waitFor(10, TimeUnit.SECONDS);
-            return out;
+            out = Files.createTempFile("lcdtray-", ".out");
+            Process p = new ProcessBuilder(cmd).redirectErrorStream(true).redirectOutput(out.toFile()).start();
+            if (!p.waitFor(timeoutMillis, TimeUnit.MILLISECONDS)) {
+                p.destroyForcibly();
+                return "";
+            }
+            return new String(Files.readAllBytes(out), StandardCharsets.UTF_8);
         } catch (Exception e) {
             return "";
+        } finally {
+            if (out != null) {
+                try {
+                    Files.deleteIfExists(out);
+                } catch (IOException ignored) {
+                    // a leftover temp file is harmless
+                }
+            }
         }
     }
 
