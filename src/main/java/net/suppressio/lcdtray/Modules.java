@@ -5,7 +5,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -71,30 +70,15 @@ final class Modules {
     /** The module roots, user first. Package-private: pure logic, tested directly. */
     static List<Path> roots(Map<String, String> env, String home) {
         List<Path> roots = new ArrayList<>();
-        roots.add(Paths.get(dataHome(env, home), SUBDIR));
-        String dirs = env.get("XDG_DATA_DIRS");
-        if (dirs == null || dirs.isEmpty()) {
-            dirs = "/usr/local/share:/usr/share";
-        }
-        for (String dir : dirs.split(":")) {
-            if (!dir.isEmpty()) {
-                roots.add(Paths.get(dir, SUBDIR));
-            }
+        roots.add(Xdg.dataHome(env, home).resolve(SUBDIR));
+        for (Path dir : Xdg.dataDirs(env)) {
+            roots.add(dir.resolve(SUBDIR));
         }
         return roots;
     }
 
     /** $XDG_CONFIG_HOME/lcdtray/modules/&lt;id&gt;.conf, the module's own settings file. */
     static Path configFile(Map<String, String> env, String home, String id) {
-        String config = env.get("XDG_CONFIG_HOME");
-        if (config == null || config.isEmpty()) {
-            config = Paths.get(home, ".config").toString();
-        }
-        return Paths.get(config, SUBDIR, id + ".conf");
-    }
-
-    private static String dataHome(Map<String, String> env, String home) {
-        String data = env.get("XDG_DATA_HOME");
-        return data == null || data.isEmpty() ? Paths.get(home, ".local", "share").toString() : data;
+        return Xdg.configHome(env, home).resolve(SUBDIR).resolve(id + ".conf");
     }
 }
