@@ -1,6 +1,5 @@
 package net.suppressio.lcdtray;
 
-import org.eclipse.swt.SWT;
 import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
@@ -15,8 +14,7 @@ public class LCDtray_Main {
 	    shell.setLayout(new FillLayout());
 	    shell.setText("LCDtray");
 
-	    LCDtray lcdTray = new LCDtray(shell, 1);
-	    shell.addListener(SWT.Dispose, e -> lcdTray.stopBackgroundProcesses());
+	    new LCDtray(shell, 1);
 	    new TrayIconManager(shell);
 
 	    shell.pack();

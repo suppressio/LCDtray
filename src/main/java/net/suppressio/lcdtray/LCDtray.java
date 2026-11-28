@@ -37,8 +37,6 @@ public class LCDtray extends Composite {
             "screen.tooltip.about"
     };
 
-    private final LcdProcClientProcess clientProcess = new LcdProcClientProcess();
-
     private Button[] screenChecks;
     private Label screensStatusLabel;
 
@@ -53,7 +51,7 @@ public class LCDtray extends Composite {
 
         TabFolder tabFolder = new TabFolder(this, SWT.NONE);
         GridData gd_tabFolder = new GridData(SWT.FILL, SWT.FILL, true, true, 1, 1);
-        gd_tabFolder.heightHint = 372;
+        gd_tabFolder.heightHint = 400;
         tabFolder.setLayoutData(gd_tabFolder);
 
         Composite screensTabContent = buildScreensTab(tabFolder);
@@ -62,7 +60,7 @@ public class LCDtray extends Composite {
 
         TabItem statusTab = new TabItem(tabFolder, SWT.NONE);
         statusTab.setText(Messages.get("lcdTray.tab.status"));
-        statusTab.setControl(new StatusPanel(tabFolder, SWT.NONE, clientProcess, screensTabContent, customTabContent));
+        statusTab.setControl(new StatusPanel(tabFolder, SWT.NONE, screensTabContent, customTabContent));
 
         TabItem screensTab = new TabItem(tabFolder, SWT.NONE);
         screensTab.setText(Messages.get("lcdTray.tab.screens"));
@@ -116,7 +114,7 @@ public class LCDtray extends Composite {
                 Shell shell = new Shell(getDisplay());
                 shell.setText(Messages.get("screens.connectionDialog.title"));
                 shell.setLayout(new FillLayout());
-                new LCDprocConfig(shell, SWT.NONE, clientProcess);
+                new LCDprocConfig(shell, SWT.NONE);
                 shell.pack();
                 shell.open();
             }
@@ -153,15 +151,10 @@ public class LCDtray extends Composite {
         try {
             LcdProcConfigFile.writeScreenStates(states);
             screensStatusLabel.setText(Messages.get("screens.status.saved", LcdProcConfigFile.PATH));
-            ClientRestartPrompt.offer(getShell(), clientProcess);
+            ClientRestartPrompt.offer(getShell());
         } catch (IOException | InterruptedException ex) {
             screensStatusLabel.setText(Messages.get("screens.status.saveError", ex.getMessage()));
         }
-    }
-
-    /** Stops any background process started by this GUI (the lcdproc client). Call before exiting. */
-    public void stopBackgroundProcesses() {
-        clientProcess.stop();
     }
 
     @Override

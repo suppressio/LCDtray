@@ -11,8 +11,11 @@ astrazione/mock, tutto ciò che la GUI mostra è letto dal sistema live.
   hardware. Gestito da `LcdProcSystemService.java` (systemctl via `pkexec`
   per start/stop/restart, lettura senza privilegi per lo stato).
 - **`lcdproc`** (il binario client) è quello che mostra davvero le
-  informazioni sull'LCD, leggendo `/etc/lcdproc.conf`. Non è un servizio
-  systemd — va gestito come processo figlio (`LcdProcClientProcess.java`).
+  informazioni sull'LCD, leggendo `/etc/lcdproc.conf`. Gira come servizio
+  utente systemd `lcdtray-client.service` (`~/.config/systemd/user/`), che
+  l'app installa e controlla con `systemctl --user`, senza root
+  (`LcdProcClientService.java`). Non è un figlio dell'app: sopravvive alla
+  sua chiusura e ogni istanza controlla lo stesso processo.
 - **`/etc/lcdproc.conf`**: sezioni `[NomeSchermata]` con `Active=True/False`
   corrispondono 1:1 alle checkbox nella tab "Client lcdproc". Parsing/scrittura
   in `LcdProcConfigFile.java`; la scrittura richiede root → `pkexec tee`.

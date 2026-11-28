@@ -18,8 +18,6 @@ import java.io.IOException;
  */
 public class LCDprocConfig extends Composite {
 
-    private final LcdProcClientProcess clientProcess;
-
     private Text serverText;
     private Text portText;
     private Text reportLevelText;
@@ -29,9 +27,8 @@ public class LCDprocConfig extends Composite {
     private Text displayNameText;
     private Label statusLabel;
 
-    public LCDprocConfig(Composite parent, int style, LcdProcClientProcess clientProcess) {
+    public LCDprocConfig(Composite parent, int style) {
         super(parent, style);
-        this.clientProcess = clientProcess;
         setLayout(new GridLayout(2, false));
 
         serverText = addTextRow("connection.label.server");
@@ -122,7 +119,7 @@ public class LCDprocConfig extends Composite {
         try {
             LcdProcConfigFile.writeConnectionSettings(settings);
             statusLabel.setText(Messages.get("screens.status.saved", LcdProcConfigFile.PATH));
-            ClientRestartPrompt.offer(getShell(), clientProcess);
+            ClientRestartPrompt.offer(getShell());
         } catch (IOException | InterruptedException ex) {
             statusLabel.setText(Messages.get("screens.status.saveError", ex.getMessage()));
         }
