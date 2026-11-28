@@ -43,7 +43,7 @@ The window has three tabs.
 
 **Status**
 - **LCDd service**: whether the systemd service is running and enabled at boot, since when, with *Start*, *Stop* and *Restart*.
-- **lcdproc client**: the program that actually draws the screens on the LCD. Shows whether it is running (started from LCDtray or from outside), with a start/stop button.
+- **lcdproc client**: the program that actually draws the screens on the LCD. It runs as a systemd user service (`lcdtray-client.service`), so it keeps running when LCDtray is closed. A start/stop button, and *Start the client automatically at login*: with it the LCD shows its screens after boot without opening LCDtray. A client started outside LCDtray is shown as such, and *Start* takes it over.
 - **Startup**: launch LCDtray automatically at login.
 - **Active modules**: turn the *lcdproc Client* and *Custom Client* tabs on or off.
 

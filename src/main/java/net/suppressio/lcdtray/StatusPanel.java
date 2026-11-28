@@ -18,7 +18,6 @@ import java.io.IOException;
  */
 public class StatusPanel extends Composite {
 
-    private final LcdProcClientProcess clientProcess;
     private final Composite lcdprocTabContent;
     private final Composite customTabContent;
 
@@ -31,12 +30,12 @@ public class StatusPanel extends Composite {
     private Button btnLcddStop;
     private Button btnLcddRestart;
     private Button btnClientToggle;
+    private Button btnClientAtLogin;
     private Button btnAutostart;
 
-    public StatusPanel(Composite parent, int style, LcdProcClientProcess clientProcess,
+    public StatusPanel(Composite parent, int style,
             Composite lcdprocTabContent, Composite customTabContent) {
         super(parent, style);
-        this.clientProcess = clientProcess;
         this.lcdprocTabContent = lcdprocTabContent;
         this.customTabContent = customTabContent;
 
@@ -46,10 +45,6 @@ public class StatusPanel extends Composite {
         buildClientGroup();
         buildAutostartGroup();
         buildModulesGroup();
-
-        Button btnRefresh = new Button(this, SWT.NONE);
-        btnRefresh.setText(Messages.get("status.button.refresh"));
-        btnRefresh.addListener(SWT.Selection, e -> refresh());
 
         refresh();
         schedulePoll();
@@ -103,6 +98,12 @@ public class StatusPanel extends Composite {
         btnClientToggle = new Button(group, SWT.NONE);
         btnClientToggle.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, false, false, 2, 1));
         btnClientToggle.addListener(SWT.Selection, e -> toggleClient());
+
+        btnClientAtLogin = new Button(group, SWT.CHECK);
+        btnClientAtLogin.setText(Messages.get("status.client.atLogin"));
+        btnClientAtLogin.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, false, false, 2, 1));
+        btnClientAtLogin.setSelection(LcdProcClientService.isEnabled());
+        btnClientAtLogin.addListener(SWT.Selection, e -> toggleClientAtLogin());
     }
 
     private void buildAutostartGroup() {
@@ -149,15 +150,24 @@ public class StatusPanel extends Composite {
 
     private void toggleClient() {
         try {
-            if (clientProcess.isRunningHere()) {
-                clientProcess.stop();
+            if (LcdProcClientService.queryState().controlledByUnit()) {
+                LcdProcClientService.stop();
             } else {
-                clientProcess.start();
+                LcdProcClientService.start();
             }
-        } catch (IOException ex) {
+        } catch (IOException | InterruptedException ex) {
             showError(Messages.get("status.client.error"), ex);
         }
         refresh();
+    }
+
+    private void toggleClientAtLogin() {
+        try {
+            LcdProcClientService.setEnabled(btnClientAtLogin.getSelection());
+        } catch (IOException | InterruptedException ex) {
+            showError(Messages.get("status.client.atLogin.error"), ex);
+        }
+        btnClientAtLogin.setSelection(LcdProcClientService.isEnabled());
     }
 
     @FunctionalInterface
@@ -206,22 +216,26 @@ public class StatusPanel extends Composite {
         lcddEnabledValue.setText(Messages.get(status.enabled ? "status.value.yes" : "status.value.no"));
         lcddSinceValue.setText(status.since);
 
-        boolean runningHere = clientProcess.isRunningHere();
-        boolean runningAnywhere = LcdProcClientProcess.isRunningAnywhere();
-
-        if (runningHere) {
-            clientStateValue.setText(Messages.get("status.client.running.here"));
-            btnClientToggle.setText(Messages.get("status.button.stop"));
-            btnClientToggle.setEnabled(true);
-        } else if (runningAnywhere) {
-            clientStateValue.setText(Messages.get("status.client.running.external"));
-            btnClientToggle.setText(Messages.get("status.button.start"));
-            btnClientToggle.setEnabled(false);
-        } else {
-            clientStateValue.setText(Messages.get("status.client.stopped"));
-            btnClientToggle.setText(Messages.get("status.button.start"));
-            btnClientToggle.setEnabled(true);
+        switch (LcdProcClientService.queryState()) {
+            case ACTIVE:
+                clientStateValue.setText(Messages.get("status.client.running"));
+                btnClientToggle.setText(Messages.get("status.button.stop"));
+                break;
+            case WAITING:
+                clientStateValue.setText(Messages.get("status.client.waiting"));
+                btnClientToggle.setText(Messages.get("status.button.stop"));
+                break;
+            case STRAY:
+                // Start takes control: it stops the stray lcdproc and starts the service.
+                clientStateValue.setText(Messages.get("status.client.running.external"));
+                btnClientToggle.setText(Messages.get("status.button.start"));
+                break;
+            default:
+                clientStateValue.setText(Messages.get("status.client.stopped"));
+                btnClientToggle.setText(Messages.get("status.button.start"));
+                break;
         }
+        btnClientAtLogin.setSelection(LcdProcClientService.isEnabled());
 
         layout(true, true);
     }

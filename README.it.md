@@ -43,7 +43,7 @@ La finestra ha tre schede.
 
 **Stato**
 - **Servizio LCDd**: se il servizio systemd è attivo e abilitato all'avvio, da quando, con *Avvia*, *Ferma* e *Riavvia*.
-- **Client lcdproc**: il programma che disegna davvero le schermate sull'LCD. Mostra se è in esecuzione (avviato da LCDtray o dall'esterno), con un pulsante per avviarlo o fermarlo.
+- **Client lcdproc**: il programma che disegna davvero le schermate sull'LCD. Gira come servizio utente systemd (`lcdtray-client.service`), quindi resta attivo anche a LCDtray chiuso. Un pulsante per avviarlo o fermarlo, e *Avvia il client automaticamente all'accesso*: con questa spunta l'LCD mostra le schermate dopo l'accensione senza aprire LCDtray. Un client avviato fuori da LCDtray viene indicato come tale, e *Avvia* ne prende il controllo.
 - **Avvio automatico**: lancia LCDtray automaticamente all'accesso.
 - **Moduli attivi**: accende o spegne le schede *Client lcdproc* e *Client Custom*.
 
