@@ -45,6 +45,7 @@ class SingleInstanceTest {
             first.onShowRequest(shown::release);
             SingleInstance.requestShow(dir);
             assertTrue(shown.tryAcquire(10, TimeUnit.SECONDS));
+            Thread.sleep(500); // let late events of the first write arrive before draining
             shown.drainPermits();
             SingleInstance.requestShow(dir);
             assertTrue(shown.tryAcquire(10, TimeUnit.SECONDS));
