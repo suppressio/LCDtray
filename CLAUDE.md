@@ -22,6 +22,9 @@ astrazione/mock, tutto ciò che la GUI mostra è letto dal sistema live.
   `ModuleService` li avvia come `lcdtray-module-<id>.service`, `ModuleConfigFile`
   scrive le chiavi dichiarate in `~/.config/lcdtray/modules/<id>.conf`.
   `UserUnit` è il codice `systemctl --user` comune a client e moduli.
+  La tab "Client Custom" è `ModulesTab` (+ `ModuleSettingsDialog`).
+- **Preferenze di LCDtray** (`AppSettings`): `~/.config/lcdtray/lcdtray.properties`,
+  oggi solo quali tab sono attive. Non è la config di LCDd/lcdproc.
 - **`/etc/lcdproc.conf`**: sezioni `[NomeSchermata]` con `Active=True/False`
   corrispondono 1:1 alle checkbox nella tab "Client lcdproc". Parsing/scrittura
   in `LcdProcConfigFile.java`; la scrittura richiede root → `pkexec tee`.

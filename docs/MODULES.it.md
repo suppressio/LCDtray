@@ -2,7 +2,7 @@
 
 # Scrivere un modulo
 
-> Come si scrive un modulo che mostra una propria schermata sull'LCD accanto a quelle di `lcdproc`. Aggiornato per il formato dei moduli; LCDtray trova e avvia i moduli, mentre la lista nella tab *Client Custom* arriva in una versione successiva. Le scelte di progetto sono nella [issue LCD#27](https://github.com/suppressio/LCDtray/issues/27).
+> Come si scrive un modulo che mostra una propria schermata sull'LCD accanto a quelle di `lcdproc`. Aggiornato: LCDtray elenca i moduli nella tab *Client Custom*. Le scelte di progetto sono nella [issue LCD#27](https://github.com/suppressio/LCDtray/issues/27).
 
 Un modulo è un client LCDproc a sé: un programma qualsiasi, in qualsiasi linguaggio, che si collega a LCDd e aggiunge le sue schermate. LCDd mescola e fa già ruotare le schermate di tutti i suoi client, quindi LCDtray si limita a trovare i moduli, ad avviarli ciascuno come servizio utente systemd e a modificarne le impostazioni.
 
@@ -96,8 +96,4 @@ mkdir -p ~/.local/share/lcdtray/modules
 cp -r docs/examples/clock ~/.local/share/lcdtray/modules/
 ```
 
-A quel punto LCDtray trova il modulo `clock`. Finché la tab *Client Custom* non elenca i moduli ([LCD#33](https://github.com/suppressio/LCDtray/issues/33)), si può avviare a mano, con il formato predefinito:
-
-```bash
-LCDTRAY_MODULE_CONFIG=/dev/null ~/.local/share/lcdtray/modules/clock/clock
-```
+A quel punto LCDtray mostra il modulo `clock` nella tab *Client Custom* (premere *Ricarica* se è già aperto): da lì si avvia, e con *Impostazioni...* se ne cambia il formato dell'ora.

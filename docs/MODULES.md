@@ -2,7 +2,7 @@
 
 # Writing a module
 
-> How to write a module that shows its own screen on the LCD next to the `lcdproc` screens. Current for the module format; LCDtray finds and runs modules, while the list in the *Custom Client* tab comes in a later release. The design choices are in [issue LCD#27](https://github.com/suppressio/LCDtray/issues/27).
+> How to write a module that shows its own screen on the LCD next to the `lcdproc` screens. Current: LCDtray lists the modules in the *Custom Client* tab. The design choices are in [issue LCD#27](https://github.com/suppressio/LCDtray/issues/27).
 
 A module is a separate LCDproc client: any program, in any language, that connects to LCDd and adds its screens. LCDd already mixes and rotates the screens of all its clients, so LCDtray only finds modules, runs each one as a systemd user service and edits its settings.
 
@@ -96,8 +96,4 @@ mkdir -p ~/.local/share/lcdtray/modules
 cp -r docs/examples/clock ~/.local/share/lcdtray/modules/
 ```
 
-LCDtray then finds the `clock` module. Until the *Custom Client* tab lists modules ([LCD#33](https://github.com/suppressio/LCDtray/issues/33)), you can run it by hand, with the default format:
-
-```bash
-LCDTRAY_MODULE_CONFIG=/dev/null ~/.local/share/lcdtray/modules/clock/clock
-```
+LCDtray then shows the `clock` module in the *Custom Client* tab (press *Reload* if it is already open): start it there, and change its time format with *Settings...*.
