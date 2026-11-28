@@ -16,7 +16,7 @@ public class AutostartManager {
 
     private static final Path AUTOSTART_DIR =
             Paths.get(System.getProperty("user.home"), ".config", "autostart");
-    private static final Path DESKTOP_FILE = AUTOSTART_DIR.resolve("desklcd.desktop");
+    static final Path DESKTOP_FILE = AUTOSTART_DIR.resolve("lcdtray.desktop");
 
     public static boolean isEnabled() {
         return Files.exists(DESKTOP_FILE);

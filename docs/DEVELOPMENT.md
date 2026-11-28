@@ -15,7 +15,7 @@ mvn package
 This produces two jars in `target/`:
 
 - `swt-lcdproc-client-<version>.jar`: the project's own classes only.
-- `swt-lcdproc-client-<version>-shaded.jar`: a standalone, runnable jar with all dependencies (lcdjava, slf4j, SWT) bundled in. The CI pipeline publishes it as `desklcd-<version>.jar`.
+- `swt-lcdproc-client-<version>-shaded.jar`: a standalone, runnable jar with all dependencies (lcdjava, slf4j, SWT) bundled in. The CI pipeline publishes it as `lcdtray-<version>.jar`.
 
 Run it with `java -jar target/swt-lcdproc-client-<version>-shaded.jar`. During development `mvn exec:java` also works (runs `DeskLCD_Main` on the project's classpath).
 

@@ -15,7 +15,7 @@ mvn package
 Produce due jar in `target/`:
 
 - `swt-lcdproc-client-<versione>.jar`: solo le classi del progetto.
-- `swt-lcdproc-client-<versione>-shaded.jar`: jar autonomo ed eseguibile con tutte le dipendenze incluse (lcdjava, slf4j, SWT). La pipeline CI lo pubblica come `desklcd-<versione>.jar`.
+- `swt-lcdproc-client-<versione>-shaded.jar`: jar autonomo ed eseguibile con tutte le dipendenze incluse (lcdjava, slf4j, SWT). La pipeline CI lo pubblica come `lcdtray-<versione>.jar`.
 
 Si avvia con `java -jar target/swt-lcdproc-client-<versione>-shaded.jar`. In sviluppo funziona anche `mvn exec:java` (esegue `DeskLCD_Main` sul classpath del progetto).
 
