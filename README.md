@@ -1,6 +1,6 @@
 🌐 **English** | [Italiano](README.it.md)
 
-# LCDtray
+# <img src="src/main/resources/net/suppressio/lcdtray/icons/lcdtray-64.png" width="40" alt=""> LCDtray
 
 A small Linux desktop app to manage an [LCDproc](https://lcdproc.org) display: start and stop the `LCDd` service and the `lcdproc` client, and choose which information screens (CPU, memory, disks, clock, ...) appear on the LCD, without editing `/etc/lcdproc.conf` by hand.
 
@@ -25,13 +25,16 @@ Download from [Releases](https://github.com/suppressio/LCDtray/releases):
 - **`lcdtray-<version>.jar`**: a single jar for any Linux x86_64 system with Java 11 or later: `java -jar lcdtray-<version>.jar`. To add a menu entry by hand:
 
   ```bash
-  mkdir -p ~/.local/share/applications
+  mkdir -p ~/.local/share/applications ~/.local/share/icons/hicolor/256x256/apps
+  unzip -p /path/to/lcdtray-<version>.jar net/suppressio/lcdtray/icons/lcdtray-256.png \
+    > ~/.local/share/icons/hicolor/256x256/apps/lcdtray.png
   cat > ~/.local/share/applications/lcdtray.desktop <<EOF
   [Desktop Entry]
   Type=Application
   Name=LCDtray
   Comment=GUI for LCDd/LCDproc
   Exec=java -jar /path/to/lcdtray-<version>.jar
+  Icon=$HOME/.local/share/icons/hicolor/256x256/apps/lcdtray.png
   Terminal=false
   Categories=System;
   EOF

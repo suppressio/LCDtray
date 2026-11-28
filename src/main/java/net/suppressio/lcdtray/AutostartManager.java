@@ -24,7 +24,9 @@ public class AutostartManager {
 
     public static void enable() throws IOException {
         Files.createDirectories(AUTOSTART_DIR);
-        Files.write(DESKTOP_FILE, buildDesktopEntry(currentCommandLine()).getBytes(StandardCharsets.UTF_8));
+        AppIcons.installUserIcon(AppIcons.USER_ICON);
+        Files.write(DESKTOP_FILE, buildDesktopEntry(currentCommandLine(), AppIcons.USER_ICON.toString())
+                .getBytes(StandardCharsets.UTF_8));
     }
 
     public static void disable() throws IOException {
@@ -32,15 +34,16 @@ public class AutostartManager {
     }
 
     /**
-     * Builds the .desktop entry content for the given Exec= command line.
+     * Builds the .desktop entry content for the given Exec= command line and Icon= path.
      * Package-private: pure logic, exercised directly by tests.
      */
-    static String buildDesktopEntry(String execLine) {
+    static String buildDesktopEntry(String execLine, String iconPath) {
         return "[Desktop Entry]\n"
                 + "Type=Application\n"
                 + "Name=LCDtray\n"
                 + "Comment=" + Messages.get("autostart.desktop.comment") + "\n"
                 + "Exec=" + execLine + "\n"
+                + "Icon=" + iconPath + "\n"
                 + "X-GNOME-Autostart-enabled=true\n";
     }
 
