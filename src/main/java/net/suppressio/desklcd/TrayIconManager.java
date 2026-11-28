@@ -29,7 +29,7 @@ public class TrayIconManager {
         Image icon = createIcon(display);
 
         TrayItem trayItem = new TrayItem(tray, SWT.NONE);
-        trayItem.setToolTipText("DeskLCD");
+        trayItem.setToolTipText("LCDtray");
         trayItem.setImage(icon);
 
         Menu menu = new Menu(shell, SWT.POP_UP);

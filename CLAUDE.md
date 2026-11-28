@@ -1,4 +1,4 @@
-# DeskLCD (lcdjava-swt)
+# LCDtray
 
 GUI SWT per controllare LCDd/LCDproc: stato del servizio, e quali schermate
 info (CPU, Memory, Disk, ...) mostrare sull'LCD. Parla con il sistema reale

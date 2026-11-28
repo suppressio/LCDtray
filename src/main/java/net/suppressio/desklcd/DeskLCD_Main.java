@@ -13,7 +13,7 @@ public class DeskLCD_Main {
 	    final Shell shell = new Shell(display);
 
 	    shell.setLayout(new FillLayout());
-	    shell.setText("DeskLCD");
+	    shell.setText("LCDtray");
 
 	    DeskLCD deskLcd = new DeskLCD(shell, 1);
 	    shell.addListener(SWT.Dispose, e -> deskLcd.stopBackgroundProcesses());

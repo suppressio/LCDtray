@@ -2,7 +2,7 @@
 
 # Development
 
-How to build and test DeskLCD from source, and how releases are made. To install and use the app, see the [README](../README.md).
+How to build and test LCDtray from source, and how releases are made. To install and use the app, see the [README](../README.md).
 
 ## Build
 
