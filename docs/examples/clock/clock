@@ -1,0 +1,26 @@
+#!/bin/bash
+# Minimal LCDtray module: an LCDproc client that shows the time.
+# LCDtray runs it as a user service and restarts it when it exits,
+# so it simply exits when LCDd is not reachable.
+set -e
+
+# Settings: LCDtray writes them in the [Settings] section of this file.
+format=$(sed -n 's/^FORMAT=//p' "$LCDTRAY_MODULE_CONFIG" | head -n 1)
+format=${format:-%H:%M:%S}
+
+exec 3<>/dev/tcp/localhost/13666   # LCDd, text protocol
+echo hello >&3
+read -r _ <&3                      # "connect LCDproc ..."
+cat <&3 >/dev/null &               # discard LCDd's replies
+
+send() { echo "$*" >&3; }
+send client_set -name clock
+send screen_add clock
+# info: rotates with the other screens. -duration is in 1/8 s: 4 seconds.
+send screen_set clock -name Clock -priority info -duration 32
+send widget_add clock time string
+
+while true; do
+    send widget_set clock time 1 1 "\"$(date +"$format")\""
+    sleep 1
+done

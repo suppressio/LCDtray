@@ -16,6 +16,12 @@ astrazione/mock, tutto ciò che la GUI mostra è letto dal sistema live.
   l'app installa e controlla con `systemctl --user`, senza root
   (`LcdProcClientService.java`). Non è un figlio dell'app: sopravvive alla
   sua chiusura e ogni istanza controlla lo stesso processo.
+- **Moduli** (`docs/MODULES.md`): schermate extra come client LCDproc separati.
+  `Modules` li trova in `~/.local/share/lcdtray/modules/<id>/` e
+  `/usr/share/lcdtray/modules/<id>/` (manifest `module.conf`, `ModuleManifest`),
+  `ModuleService` li avvia come `lcdtray-module-<id>.service`, `ModuleConfigFile`
+  scrive le chiavi dichiarate in `~/.config/lcdtray/modules/<id>.conf`.
+  `UserUnit` è il codice `systemctl --user` comune a client e moduli.
 - **`/etc/lcdproc.conf`**: sezioni `[NomeSchermata]` con `Active=True/False`
   corrispondono 1:1 alle checkbox nella tab "Client lcdproc". Parsing/scrittura
   in `LcdProcConfigFile.java`; la scrittura richiede root → `pkexec tee`.
