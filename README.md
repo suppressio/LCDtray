@@ -48,14 +48,17 @@ The window has three tabs.
 - **LCDd service**: whether the systemd service is running and enabled at boot, since when, with *Start*, *Stop* and *Restart*.
 - **lcdproc client**: the program that actually draws the screens on the LCD. It runs as a systemd user service (`lcdtray-client.service`), so it keeps running when LCDtray is closed. A start/stop button, and *Start the client automatically at login*: with it the LCD shows its screens after boot without opening LCDtray. A client started outside LCDtray is shown as such, and *Start* takes it over.
 - **Startup**: launch LCDtray automatically at login.
-- **Active modules**: turn the *lcdproc Client* and *Custom Client* tabs on or off.
+- **Active modules**: turn the *lcdproc Client* and *Custom Client* tabs on or off; LCDtray remembers the choice.
 
 **lcdproc Client**
 - One checkbox per screen (CPU, SMP CPU, CPU graph, load, memory, process size, disk, network interfaces, battery, time and date, clocks, uptime, about); hover a checkbox for a description.
 - *Reload* reads `/etc/lcdproc.conf` again, *Save* writes it. The client reads its configuration only at startup, so after saving LCDtray offers to restart it.
 - *Connection...*: LCDd server and port, and the client's runtime settings (report level, syslog, foreground, PID file, display name).
 
-**Custom Client**: reserved for a client of your own; empty for now.
+**Custom Client**: the installed modules, extra screens that rotate on the LCD with the lcdproc ones. A module is a folder in `~/.local/share/lcdtray/modules/` (or installed by a package); how to write one: [docs/MODULES.md](docs/MODULES.md).
+- Each module runs as its own systemd user service, like the client: *Start*/*Stop* and *Start the selected module at login*.
+- *Settings...* (or a double click) opens the module's own settings; saving restarts the module if it runs.
+- *Reload* finds modules copied in or removed while LCDtray is open.
 
 Controlling the service and saving `/etc/lcdproc.conf` need root: LCDtray asks through `pkexec`, so the usual graphical password prompt appears.
 

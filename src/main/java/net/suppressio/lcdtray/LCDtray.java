@@ -55,8 +55,9 @@ public class LCDtray extends Composite {
         tabFolder.setLayoutData(gd_tabFolder);
 
         Composite screensTabContent = buildScreensTab(tabFolder);
-        Composite customTabContent = new Composite(tabFolder, SWT.NONE);
-        customTabContent.setEnabled(false); // nothing built there yet; off by default
+        screensTabContent.setEnabled(AppSettings.get(AppSettings.LCDPROC_TAB, true));
+        Composite customTabContent = new ModulesTab(tabFolder, SWT.NONE);
+        customTabContent.setEnabled(AppSettings.get(AppSettings.CUSTOM_TAB, false));
 
         TabItem statusTab = new TabItem(tabFolder, SWT.NONE);
         statusTab.setText(Messages.get("lcdTray.tab.status"));

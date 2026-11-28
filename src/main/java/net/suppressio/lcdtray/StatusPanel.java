@@ -127,12 +127,22 @@ public class StatusPanel extends Composite {
         Button lcdprocModule = new Button(group, SWT.CHECK);
         lcdprocModule.setText(Messages.get("status.modules.lcdproc"));
         lcdprocModule.setSelection(lcdprocTabContent.getEnabled());
-        lcdprocModule.addListener(SWT.Selection, e -> lcdprocTabContent.setEnabled(lcdprocModule.getSelection()));
+        lcdprocModule.addListener(SWT.Selection, e -> setTabEnabled(lcdprocTabContent, AppSettings.LCDPROC_TAB, lcdprocModule.getSelection()));
 
         Button customModule = new Button(group, SWT.CHECK);
         customModule.setText(Messages.get("status.modules.custom"));
         customModule.setSelection(customTabContent.getEnabled());
-        customModule.addListener(SWT.Selection, e -> customTabContent.setEnabled(customModule.getSelection()));
+        customModule.addListener(SWT.Selection, e -> setTabEnabled(customTabContent, AppSettings.CUSTOM_TAB, customModule.getSelection()));
+    }
+
+    /** Enables or disables a tab and remembers it for the next run. */
+    private void setTabEnabled(Composite tabContent, String key, boolean enabled) {
+        tabContent.setEnabled(enabled);
+        try {
+            AppSettings.set(key, enabled);
+        } catch (IOException ex) {
+            showError(Messages.get("status.modules.error", AppSettings.file()), ex);
+        }
     }
 
     private void toggleAutostart() {
