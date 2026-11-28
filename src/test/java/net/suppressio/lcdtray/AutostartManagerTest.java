@@ -9,12 +9,13 @@ class AutostartManagerTest {
 
     @Test
     void buildDesktopEntry_includesRequiredXdgFieldsAndExecLine() {
-        String entry = AutostartManager.buildDesktopEntry("java -jar /opt/lcdtray/lcdtray.jar");
+        String entry = AutostartManager.buildDesktopEntry("java -jar /opt/lcdtray/lcdtray.jar", "/home/u/lcdtray.png");
 
         assertTrue(entry.startsWith("[Desktop Entry]\n"));
         assertTrue(entry.contains("Type=Application\n"));
         assertTrue(entry.contains("Name=LCDtray\n"));
         assertTrue(entry.contains("Exec=java -jar /opt/lcdtray/lcdtray.jar\n"));
+        assertTrue(entry.contains("Icon=/home/u/lcdtray.png\n"));
         assertTrue(entry.contains("X-GNOME-Autostart-enabled=true\n"));
     }
 

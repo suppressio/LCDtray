@@ -1,5 +1,6 @@
 package net.suppressio.lcdtray;
 
+import org.eclipse.swt.graphics.Image;
 import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
@@ -42,6 +43,8 @@ public class LCDtray_Main {
 
 	    shell.setLayout(new FillLayout());
 	    shell.setText("LCDtray");
+	    Image[] appIcons = AppIcons.loadAppImages(display);
+	    shell.setImages(appIcons);
 
 	    new LCDtray(shell, 1);
 	    new TrayIconManager(shell);
@@ -63,6 +66,9 @@ public class LCDtray_Main {
 	    while (!shell.isDisposed()) {
 	    	if (!display.readAndDispatch()) display.sleep();
        }
+	    for (Image image : appIcons) {
+	    	image.dispose();
+	    }
 	    display.dispose();
 	}
 

@@ -65,6 +65,7 @@ jobs:
             --app-version "${{ steps.version.outputs.version }}" \
             --vendor suppressio \
             --description "GUI per LCDd/LCDproc" \
+            --icon src/main/resources/net/suppressio/lcdtray/icons/lcdtray-256.png \
             --linux-shortcut \
             --linux-menu-group "System;" \
             --dest dist

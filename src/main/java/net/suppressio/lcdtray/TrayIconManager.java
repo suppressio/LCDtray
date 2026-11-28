@@ -1,8 +1,6 @@
 package net.suppressio.lcdtray;
 
 import org.eclipse.swt.SWT;
-import org.eclipse.swt.graphics.Color;
-import org.eclipse.swt.graphics.GC;
 import org.eclipse.swt.graphics.Image;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Menu;
@@ -26,7 +24,7 @@ public class TrayIconManager {
             return;
         }
 
-        Image icon = createIcon(display);
+        Image icon = AppIcons.loadTrayImage(display);
 
         TrayItem trayItem = new TrayItem(tray, SWT.NONE);
         trayItem.setToolTipText("LCDtray");
@@ -60,18 +58,4 @@ public class TrayIconManager {
         shell.setActive();
     }
 
-    private static Image createIcon(Display display) {
-        int size = 16;
-        Image image = new Image(display, size, size);
-        GC gc = new GC(image);
-        Color background = new Color(display, 0x2E, 0x6D, 0xA4);
-        gc.setAntialias(SWT.ON);
-        gc.setBackground(background);
-        gc.fillRoundRectangle(0, 0, size, size, 4, 4);
-        gc.setForeground(display.getSystemColor(SWT.COLOR_WHITE));
-        gc.drawText("L", 4, 1, true);
-        gc.dispose();
-        background.dispose();
-        return image;
-    }
 }
