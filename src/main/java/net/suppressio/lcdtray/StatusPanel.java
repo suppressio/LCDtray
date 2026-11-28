@@ -182,7 +182,6 @@ public class StatusPanel extends Composite {
         } catch (Exception ex) {
             showError(Messages.get(errorMessageKey), ex);
         } finally {
-            setLcddButtonsEnabled(true);
             refresh();
         }
     }
@@ -215,6 +214,9 @@ public class StatusPanel extends Composite {
         lcddActiveValue.setText(Messages.get(status.active ? "status.value.activeYes" : "status.value.activeNo"));
         lcddEnabledValue.setText(Messages.get(status.enabled ? "status.value.yes" : "status.value.no"));
         lcddSinceValue.setText(status.since);
+        btnLcddStart.setEnabled(status.canStart());
+        btnLcddStop.setEnabled(status.canStop());
+        btnLcddRestart.setEnabled(status.canRestart());
 
         switch (LcdProcClientService.queryState()) {
             case ACTIVE:

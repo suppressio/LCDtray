@@ -23,6 +23,19 @@ public class LcdProcSystemService {
             this.enabled = enabled;
             this.since = since;
         }
+
+        /** Start only makes sense when LCDd is not running (systemctl start would do nothing). */
+        public boolean canStart() {
+            return !active;
+        }
+
+        public boolean canStop() {
+            return active;
+        }
+
+        public boolean canRestart() {
+            return active;
+        }
     }
 
     public static Status queryStatus() {
