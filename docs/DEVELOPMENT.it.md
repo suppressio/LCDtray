@@ -2,7 +2,7 @@
 
 # Sviluppo
 
-Come compilare e testare DeskLCD dai sorgenti, e come si fanno le release. Per installare e usare l'app, vedi il [README](../README.it.md).
+Come compilare e testare LCDtray dai sorgenti, e come si fanno le release. Per installare e usare l'app, vedi il [README](../README.it.md).
 
 ## Build
 

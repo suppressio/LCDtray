@@ -7,10 +7,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 /**
- * Enables/disables launching DeskLCD automatically at login, via a standard
+ * Enables/disables launching LCDtray automatically at login, via a standard
  * XDG autostart .desktop entry in ~/.config/autostart. The Exec= line reuses
  * the command line this very process was started with, so it works whether
- * DeskLCD is run as a jar, via Maven, or as an installed native launcher.
+ * LCDtray is run as a jar, via Maven, or as an installed native launcher.
  */
 public class AutostartManager {
 
@@ -38,7 +38,7 @@ public class AutostartManager {
     static String buildDesktopEntry(String execLine) {
         return "[Desktop Entry]\n"
                 + "Type=Application\n"
-                + "Name=DeskLCD\n"
+                + "Name=LCDtray\n"
                 + "Comment=" + Messages.get("autostart.desktop.comment") + "\n"
                 + "Exec=" + execLine + "\n"
                 + "X-GNOME-Autostart-enabled=true\n";
