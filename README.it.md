@@ -16,22 +16,22 @@ Serve `lcdproc` (LCDd e il client `lcdproc`: `sudo apt install lcdproc` su Debia
 
 Scarica da [Releases](https://github.com/suppressio/LCDtray/releases):
 
-- **`desklcd_<versione>_amd64.deb`** (consigliato): include un proprio runtime Java, si installa in `/opt/desklcd` e aggiunge una voce di menu.
+- **`lcdtray_<versione>_amd64.deb`** (consigliato): include un proprio runtime Java, si installa in `/opt/lcdtray` e aggiunge una voce di menu.
 
   ```bash
-  sudo apt install ./desklcd_<versione>_amd64.deb
+  sudo apt install ./lcdtray_<versione>_amd64.deb
   ```
 
-- **`desklcd-<versione>.jar`**: un unico jar per qualsiasi Linux x86_64 con Java 11 o successivo: `java -jar desklcd-<versione>.jar`. Per aggiungere a mano una voce di menu:
+- **`lcdtray-<versione>.jar`**: un unico jar per qualsiasi Linux x86_64 con Java 11 o successivo: `java -jar lcdtray-<versione>.jar`. Per aggiungere a mano una voce di menu:
 
   ```bash
   mkdir -p ~/.local/share/applications
-  cat > ~/.local/share/applications/desklcd.desktop <<EOF
+  cat > ~/.local/share/applications/lcdtray.desktop <<EOF
   [Desktop Entry]
   Type=Application
   Name=LCDtray
   Comment=GUI per LCDd/LCDproc
-  Exec=java -jar /percorso/di/desklcd-<versione>.jar
+  Exec=java -jar /percorso/di/lcdtray-<versione>.jar
   Terminal=false
   Categories=System;
   EOF
