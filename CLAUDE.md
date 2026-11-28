@@ -49,7 +49,7 @@ si scrive il test prima o insieme all'implementazione. Esempio:
 apposta per essere testati direttamente, separati dall'I/O reale
 (file/processi). I test vivono in `src/test/java/net/suppressio/lcdtray/`
 (stesso package del main, per accedere ai membri package-private) — non nel
-vecchio `net.suppressio.test.lcdtray` usato dallo smoke test storico.
+package separato `net.suppressio.test.lcdtray` dello smoke test storico.
 
 Per le parti che parlano col sistema reale (systemctl, pkexec, processi,
 SWT/display) **non si scrivono mock** — costerebbe più dell'app stessa.
