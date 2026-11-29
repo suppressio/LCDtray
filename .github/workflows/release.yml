@@ -53,7 +53,15 @@ jobs:
           mkdir -p jpackage-input
           cp target/lcdtray-*-shaded.jar jpackage-input/app.jar
 
+      # JVM options for the installed app (see docs/DEVELOPMENT.md, "Memory"):
+      # the live heap is ~7 MB, but by default the JVM sizes the heap on the
+      # machine's RAM and lets the process grow past 130 MB.
       - name: Build .deb with jpackage
+        env:
+          JVM_OPTIONS: >-
+            -XX:+UseSerialGC -Xms8m -Xmx32m
+            -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=16m -XX:CICompilerCount=1
+            -Xss256k
         run: |
           jpackage \
             --type deb \
@@ -68,6 +76,7 @@ jobs:
             --icon src/main/resources/net/suppressio/lcdtray/icons/lcdtray-256.png \
             --linux-shortcut \
             --linux-menu-group "System;" \
+            --java-options "$JVM_OPTIONS" \
             --dest dist
 
       - name: Upload build artifacts

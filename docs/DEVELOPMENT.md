@@ -33,6 +33,12 @@ The parsing and formatting logic (which screens are active in `/etc/lcdproc.conf
 
 Screens beyond those of `lcdproc` are separate modules, each an LCDproc client run as its own user service. How to write one: [MODULES.md](MODULES.md).
 
+## Memory
+
+The `.deb` starts the app with JVM options that keep its memory flat (`--java-options` of `jpackage` in `release.yml`; on an installed app they are in `/opt/lcdtray/lib/app/LCDtray.cfg`): Serial GC, heap 8–32 MB, C1 JIT only, a 16 MB code cache, 256 KB thread stacks. The app's live heap is about 7 MB; with the default options the JVM sizes the heap on the machine's RAM and the process grew from 117 to 149 MB RSS in 3 minutes, while with these options it stays at about 95 MB. Most of what remains is the JVM itself (~50 MB) and GTK through SWT (~50 MB): an empty SWT window with the same options takes 83 MB. Measurements in [issue LCD#36](https://github.com/suppressio/LCDtray/issues/36).
+
+The standalone jar does not get these options (a jar manifest cannot set them): pass them by hand to `java` if needed.
+
 ## Releases
 
 `.github/workflows/release.yml` builds the app on GitHub Actions and publishes the `.deb` (built with `jpackage`, Java runtime included) and the standalone jar. It runs when a tag `vX.Y.Z` is pushed; it can also be started by hand from the Actions tab (`workflow_dispatch`) to build and check the files without making a release.
